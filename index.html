@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- 서버 없이 브라우저 안에서 app.py를 실행하는 페이지(stlite). 올린 파일은 이 기기를 벗어나지 않는다. -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 프로그램 코드를 받는 곳과 구글 시트 말고는 연결하지 못하게 막는다 -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://cdn.jsdelivr.net;
+      connect-src 'self' blob: data: https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org https://docs.google.com https://*.googleusercontent.com;
+      form-action 'none'" />
+    <title>학급 관계 네트워크 분석</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+    <style>
+      #wait { position: fixed; inset: 1.5rem 1rem auto; z-index: 9; margin: 0; font: 16px/1.7 sans-serif; text-align: center; color: #444; }
+      body:has([data-testid="stMain"] h1) #wait { display: none; }
+    </style>
+  </head>
+  <body>
+    <p id="wait">프로그램을 이 브라우저로 내려받는 중입니다. 20초에서 1분쯤 걸립니다.</p>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+      mount(
+        {
+          entrypoint: "app.py",
+          requirements: ["pandas", "networkx", "pyvis==0.3.2"],
+          files: { "app.py": { url: "./app.py" }, "sna.py": { url: "./sna.py" } },
+          streamlitConfig: { "browser.gatherUsageStats": false, "client.toolbarMode": "viewer" },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>

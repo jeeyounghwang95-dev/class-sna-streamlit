@@ -5,6 +5,7 @@
 """
 import json
 import re
+import sys
 import urllib.request
 import uuid
 
@@ -16,6 +17,7 @@ import sna
 
 st.set_page_config(page_title="학급 관계 네트워크 분석", layout="wide")
 S = st.session_state
+IN_BROWSER = sys.platform == "emscripten"  # index.html(stlite)로 열면 서버가 아니라 이 브라우저에서 실행된다
 
 FORM_URL = "https://docs.google.com/forms/d/1OOpDNUMp3GIooYb0PgvTUHpMJqfHxY7fMGNRAM_Xez8/copy"
 EXCLUDE = "(분석에서 제외)"
@@ -477,7 +479,11 @@ def prepare_page():
             "**주의**\n"
             "- 선택 인원 제한과 문항 표현에 따라 결과가 달라집니다. 두 시점을 비교하려면 문항과 인원을 똑같이 유지하세요.\n"
             "- 함께하고 싶지 않은 친구를 묻는 문항은 쓰지 않기를 권합니다.")
-    st.warning("공개 서버에 실제 학생 데이터를 올리지 마세요. 강의 실습은 가상 데이터를 사용하세요")
+    if IN_BROWSER:
+        st.info("이 페이지는 올린 파일을 서버로 보내지 않고 이 기기의 브라우저 안에서만 분석합니다. "
+                "실제 학생 데이터는 공용 컴퓨터에서 쓰지 말고, 내려받은 파일은 안전하게 보관하세요")
+    else:
+        st.warning("공개 서버에 실제 학생 데이터를 올리지 마세요. 강의 실습은 가상 데이터를 사용하세요")
 
     st.subheader("1차 데이터 입력")
     input_section(1)
